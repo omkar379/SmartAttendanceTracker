@@ -143,7 +143,7 @@ USE_TZ = True
 # STATIC AND MEDIA FILES
 # --------------------------------------------------
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
