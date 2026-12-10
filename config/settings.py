@@ -1,8 +1,4 @@
 
-"""
-Django settings for config project.
-"""
-
 from pathlib import Path
 import os
 from dotenv import load_dotenv
@@ -11,33 +7,19 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# --------------------------------------------------
-# SECURITY SETTINGS
-# --------------------------------------------------
-
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [
-    '127.0.0.1',
     'localhost',
-    '192.168.0.103',
-    '10.46.109.194',
-    '10.196.101.39',
-    '192.168.0.101',
+    '127.0.0.1',
     'smartattendancetracker-production.up.railway.app',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'https://smartattendancetracker-production.up.railway.app',
 ]
-
-
-# --------------------------------------------------
-# APPLICATION DEFINITION
-# --------------------------------------------------
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -47,15 +29,16 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Custom Apps
     'accounts',
     'academics',
     'attendance',
     'reports',
+
+    'anymail',
 ]
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -64,13 +47,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
 ROOT_URLCONF = 'config.urls'
-
-
-# --------------------------------------------------
-# TEMPLATES
-# --------------------------------------------------
 
 TEMPLATES = [
     {
@@ -89,26 +66,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-
-# --------------------------------------------------
-# DATABASE CONFIGURATION - MYSQL
-# --------------------------------------------------
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('DB_NAME'),
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST', 'localhost'),
-        'PORT': os.getenv('DB_PORT', '3306'),
+        'NAME': os.environ.get('MYSQLDATABASE'),
+        'USER': os.environ.get('MYSQLUSER'),
+        'PASSWORD': os.environ.get('MYSQLPASSWORD'),
+        'HOST': os.environ.get('MYSQLHOST'),
+        'PORT': os.environ.get('MYSQLPORT', '3306'),
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+        },
     }
 }
-
-
-# --------------------------------------------------
-# PASSWORD VALIDATION
-# --------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -125,11 +95,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# --------------------------------------------------
-# INTERNATIONALIZATION
-# --------------------------------------------------
-
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Asia/Kolkata'
@@ -138,47 +103,24 @@ USE_I18N = True
 
 USE_TZ = True
 
-
-# --------------------------------------------------
-# STATIC AND MEDIA FILES
-# --------------------------------------------------
-
-STATIC_URL = '/static/'
+STATIC_URL = 'static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-STORAGES = {
-    'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
-    },
-    'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
-    },
-}
 
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Resend Email Configuration
+EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
 
-# --------------------------------------------------
-# EMAIL CONFIGURATION
-# --------------------------------------------------
+ANYMAIL = {
+    'RESEND_API_KEY': os.getenv('RESEND_API_KEY'),
+}
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
-
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
-
-# --------------------------------------------------
-# DEFAULT PRIMARY KEY
-# --------------------------------------------------
+DEFAULT_FROM_EMAIL = 'onboarding@resend.dev'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Railway HTTPS settings
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
