@@ -33,8 +33,6 @@ INSTALLED_APPS = [
     'academics',
     'attendance',
     'reports',
-
-    'anymail',
 ]
 
 MIDDLEWARE = [
@@ -111,14 +109,17 @@ MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Resend Email Configuration
-EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+# Gmail SMTP Email Configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 
-ANYMAIL = {
-    'RESEND_API_KEY': os.getenv('RESEND_API_KEY'),
-}
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
 
-DEFAULT_FROM_EMAIL = 'onboarding@resend.dev'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
