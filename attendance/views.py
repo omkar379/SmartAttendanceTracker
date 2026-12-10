@@ -14,6 +14,10 @@ import base64
 from io import BytesIO
 
 
+# Railway Website URL
+SITE_URL = "https://smartattendancetracker-production.up.railway.app"
+
+
 # Mark Attendance Manually
 @login_required
 def mark_attendance(request):
@@ -138,9 +142,9 @@ def generate_qr(request):
             date=timezone.localdate()
         )
 
+        # Generate Railway HTTPS URL
         qr_url = (
-            f"{request.scheme}://{request.get_host()}"
-            f"/attendance/scan/{session.token}/"
+            f"{SITE_URL}/attendance/scan/{session.token}/"
         )
 
         qr = qrcode.make(qr_url)
