@@ -2,6 +2,6 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
   "deploy": {
-    "startCommand": "/app/.venv/bin/python manage.py collectstatic --noinput && /app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
+    "startCommand": "/app/.venv/bin/python manage.py collectstatic --noinput && echo STATIC FILE CHECK && ls -l /app/staticfiles/admin/css/base.css && /app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
   }
 }
